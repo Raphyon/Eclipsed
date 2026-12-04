@@ -1,0 +1,108 @@
+# Space Game — Ambient Layer ("Living Space")
+
+Status: **accepted 2026-12-04** with the user's calls on Claude Code's review (decision log 2026-12-04, "Ambient slice accepted"). Replaces the 2026-12-03 version (v2.5) and the first 2026-12-04 revision ("v1 step 13"). **Build slot: the ambient slice, after v2 step 1 (build 13.1) and before mining (v2 step 2), built as 14.x.** No v1 spec amendment. All tunables go in `data/balance.tres`.
+
+## Problem
+The universe exists only for the player. Sites spawn when you arrive, enemies wait to be shot, pursuit only hunts you, and price drift is random noise. Nothing happens without the player, and nothing has a cause. More balance tuning doesn't fix that.
+
+## Goal
+NPCs with their own jobs move through the systems, meet each other, fight, die and leave traces, whether the player is there or not. The player runs into situations nobody scripted and chooses whether to get involved. Inspiration: X4 (factions acting on their own), EVE (gate traffic, wrecks telling you where trouble is).
+
+## Placement
+**Ambient slice: after v2 step 1, before mining.** Built on top of build 13.1 as builds 14.x. Parts A, C-lite and D need nothing from mining. Ore prices (Part B) and world-driven events (Part E) stay later because they need the ore market and the supply/demand simulation.
+
+## Guiding rules
+1. **If the player can't see it or act on it, don't simulate it in detail.** Other systems are records and dice rolls, never real ships.
+2. **Danger levels stay fixed.** All balance hangs on them. Pressure (Part C) is a small, bounded modifier on top.
+3. **Danger 0 stays safe:** no hostile spawns at or near the undock, no raids, at any pressure value.
+4. **No new activity.** This feeds what exists: combat, pursuit, Reyne jobs, standings, wrecks/loot.
+5. **Every visible event has a cause** the player could find (a raider group, a patrol route, a lost hauler).
+
+## Part A — Ambient actors
+**Actor types (reuse existing ships and AI where possible):**
+| Actor | Faction | Job | Where |
+|---|---|---|---|
+| Civilian hauler | Concord (civilian) | Haven Station → gate → next system → back | Danger 0–3 (rare in 3) |
+| Concord patrol (2–3 ships) | Concord | Cycle gates, engage Tithe | Danger 0–2 |
+| Tithe raider group (2–4 ships) | Red Tithe | Roam, hunt haulers, camp gates briefly | Danger 2–4 |
+| Tithe scout pair (existing band −2 scouts) | Red Tithe | Pursuit only (step 12), unchanged | Danger 2+ |
+
+Later actors (not this slice): Free Reach miner barges (v2, Cinder Belt), Vashti traders.
+
+**Model: per system (call 2).**
+- **Current system:** every ambient actor in it is a real ship using the game's AI, capped at **8** ambient ships (tunable). Over the cap, extra actors wait as records at the system's edge or gate.
+- **Other systems:** a record (ID, faction, job, route, position on route, health, cargo flag) advanced on a world tick.
+- **Jumping:** when you enter a system, its records spawn as ships at their positions; when you leave, its ships turn back into records with their current health. An actor taking a gate despawns there and its record moves to the next system.
+- A fight far away in your own system is real ships, not a record.
+
+**Encounters between records:** two hostile records sharing a route segment or gate resolve with a weighted roll (group strength × system pressure). The outcome updates both records (destroyed / damaged / fled) and leaves a **wreck** at that spot (Part D).
+
+**Respawn:** destroyed actors are replaced at their home (Haven for Concord, a Tithe spawn point in danger 3–4) after a tunable delay, so traffic never dies out permanently.
+
+**AI work:** haulers extend Haven's waypoint hauler; raider groups need enemy AI that picks targets by faction (today it only looks for the player on its own); Concord patrols are a new allied behaviour.
+
+## Part C-lite — System pressure
+- One value per system, Tithe ↔ Concord, −1…+1, per-system default: **Haven fixed at +1** (never moves, call 4), Ember 0, Thornwall −0.4, Deadreach −0.8.
+- **Moved by:** outcomes between records (hauler lost, raiders killed by a patrol), and the player's Tithe kills and lost/escorted haulers.
+- **Affects (bounded):** ambient spawn mix (raider groups vs patrols), record encounter roll weights, how often haulers attempt the route.
+- **Never** changes danger level, site generation, pursuit rules or pay rates.
+- Drifts back toward the default over time (tunable), so nothing collapses permanently.
+
+## Part D — Visible traces
+This is the part that makes it feel alive. If budget runs short, D ships before C.
+- **Gate traffic:** haulers and patrols jumping in and out of gates the player is near.
+- **Ambient fights:** a patrol engaging raiders, or raiders on a hauler, that the player warps into. The player can join, ignore or leave.
+- **Distress calls:** an ambient hauler under attack in the player's system sends a comms call and becomes a temporary beacon. The fight is real ships far away: warp in time and you're in it; arrive late and you find the wreck.
+- **Persistent wrecks** from ambient fights stay for a tunable time (start: 20 min), are saved with the world, show on the overview and can be looted. They tell the player where trouble was.
+- **Comms chatter** keyed to what's actually happening: patrol check-ins, hauler arrival/departure, distress, Tithe taunts when pressure is low. Short lines, rate-limited.
+- **Pursuit tell:** band −2 scouts can be seen sitting at a gate before the alert fires (adds to the countdown, doesn't replace it).
+- **Station traffic** at Haven's undock: visual only.
+
+## Rules the player will hit
+- **Bounties (call 3):** no damage tally. The last-hit rule stays, but only hits from the player, their drones and their wingmen count. Concord patrols get their **own flag** (not "friendly" like the M2 convoy) and never pay you; a raider killed by a patrol pays nothing. Player-side kills count as Tithe kills (standing and heat) on the existing formula.
+- **Ambient raider alert (call 5):** a hostile ambient raider group coming within a set range of the player in danger 2+ triggers an alert and countdown, alongside pursuit's. The countdown must still beat the slowest hull's warp-out.
+- **Concord incidents:** ambient haulers and patrols are civilians under the 12.4 rule (own weapons only, −1.0 per incident, floor −5). NPC fire never counts.
+- **Wreck looting:** any ambient wreck can be looted without a standing cost. Flag for v3 crime (looting civilian wrecks in policed space may become a crime).
+- **Wingmen and drones** only attack what the player locks; they never start fights with ambient ships on their own.
+- **Overview:** new "Traffic" tab; ambient neutrals/friendlies stay off the Combat tab so locking stays clean.
+
+## Time while docked
+Saves happen only at stations. **Docking advances the world by a fixed number of catch-up ticks (capped)**, run on the same world tick. It's deterministic, the bots can test it, and nothing piles up while the game is closed. The world only ticks in real time while undocked.
+
+## Data and save (call 6)
+- A **`world` section in the save file**, written at dock: ambient actor records, system pressure, ambient wrecks. Never on the pilot or a ship.
+- **Migration:** 12.4 saves (and 13.1) load; a missing world section starts from the defaults. Saves are not discarded.
+- Wrecks carry an owner tag (player / ambient) so own-wreck rules don't apply to ambient wrecks (the flag already exists).
+- Actor definitions (faction, ships, job, route, home) as resources in `data/ambient/`.
+
+## Interference with existing balance (must measure)
+- **Extra income:** ambient raider bounties and wrecks are new money. Rule: net income per hour still rises with danger, and lazy-bot hours-to-Warden stays within ±15% of **13.1's 2.8 h** (call 1). If not, cut `ambient_bounty_scale` (start 0.5) before touching anything else.
+- **Faster Tithe standing loss** → pursuit sooner. Re-check kills-to-−2.
+- **Raid alert vs slowest hull:** see the ambient raider alert rule.
+- **Accidental Concord incidents:** re-run `tests/civilian_scenario.tscn` with ambient traffic (haulers and patrols) in the fight during M2 and a generated site. Target: 0 incidents for lazy and optimal bots, and wingmen and drones never start a fight with an ambient ship.
+
+## Tests (required, call 7)
+There are no outside players for this slice, so these are the only perception check:
+- **World-session bot scenario (new):** 30-minute bot sessions in Ember/Thornwall with the world running.
+- **Ambient telemetry events (new):** every ambient event that reaches the player's system, overview or comms is logged.
+
+## Pass criteria
+- **Perception (measurable):** in a 30-minute bot session in Ember/Thornwall, ≥ 6 ambient events the player didn't cause, of ≥ 3 different kinds (traffic, fight, distress, wreck, chatter), counted from telemetry.
+- **Perception (human, when available):** after 30 minutes, the player can name 3 things that happened without them.
+- **Causality (bots):** a bot that clears raiders in Ember for 20 minutes measurably raises Ember's pressure and hauler traffic; a bot that ignores Ember sees the reverse.
+- **Safety:** danger 0 never shows hostile ships at undock at any pressure value.
+- **Performance:** frame time stays within budget with the cap of 8 reached during a fight.
+- **Balance:** the income, standing and civilian checks above.
+
+## Playtest (call 8)
+After 14.x passes, make a **new playtest build** for outside players. 12.4 is not patched.
+
+## Risks
+- **Invisible simulation is wasted work.** If a feature can't be seen or acted on, cut it.
+- **Clutter:** ambient ships muddy combat. Overview tab and the cap are required, not optional.
+- **Snowball** (Tithe wins → more raiders → more Tithe wins). Drift-back and clamps are required; measure.
+- **Scope creep:** Part B (ore prices) and Part E (world events) stay out of this slice.
+
+## Later (not this slice)
+- **Part B — Causal ore prices (v2, after Hearthstone gives a second station):** station ore stock fed by miners, moved by haulers, removed by Tithe kills; price follows stock, clamped. Needs a market per station (today there is one).
+- **Part E — World-driven jobs and events (after supply/demand + crime):** Reyne jobs naming the raider group that actually hit a convoy; multi-phase system events triggered by pressure state, with outcomes written back. Events must change something normal jobs don't (a station offline, a system-wide spawn change).

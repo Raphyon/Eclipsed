@@ -2,8 +2,21 @@
 
 Dated decisions that change other docs. Newest first. When a decision here conflicts with an older doc, this log wins until the doc is updated.
 
+## 2026-12-04 — Ambient slice accepted (user calls on the revised proposal)
+The revised "Living Space" proposal (placed as "v1 step 13") was reviewed against build 13.1 by Claude Code. Review findings: step 13 is already taken (build 13.1 = v2 step 1); the build's on-grid model is per system, not per grid; there is no world tick (pursuit computes cooling on return); enemy AI only seeks the player on its own; Concord patrols marked "friendly" would pay the player for every raider they kill; world state isn't saved. Full rules after the calls: `design/ambient-layer-proposal.md`. Roadmap section replaces the v2.5 draft.
+**User calls:**
+1. **Numbering:** built on 13.1 as **14.x**, between v2 step 1 and step 2. Roadmap: "Ambient slice: after v2 step 1, before mining". No "v1.5" label, no v1 spec amendment. Hours-to-Warden compares against 13.1's **2.8 h** lazy.
+2. **Model per system:** the current system is real ships (cap 8); other systems are records. The per-grid cap of 6 is dropped.
+3. **Bounties:** no damage tally. Last-hit rule, counting only the player, their drones and their wingmen. Patrols get their own flag (not "friendly" like the convoy) and never pay you; raiders killed by a patrol pay nothing.
+4. **Haven pressure** fixed at +1.
+5. **Ambient raider alert:** a range trigger alongside pursuit's; the countdown must beat the slowest hull.
+6. **Save:** a `world` section in the save, written at dock, with a migration so 12.4 saves load.
+7. **Tests required:** the world-session bot scenario and the ambient telemetry events (the only perception check without outside players); the civilian check covers patrols and confirms wingmen and drones don't start fights.
+8. **Playtest:** a new playtest build after 14.x; 12.4 isn't patched.
+9. **Docs:** `design/ambient-layer-proposal.md` updated with these calls the same session; v2 spec build order notes the slice between steps 1 and 2.
+
 ## 2026-12-04 — Ambient layer proposal reviewed (Claude Code)
-User proposal: an ambient layer (traffic, causal ore prices, system pressure, visible traces, later world-driven events) so the universe doesn't exist only for the player. Reviewed against build 13.1; drafted into `design/roadmap.md` as **v2.5 — Ambient layer** (draft, not a build target).
+User proposal: an ambient layer (traffic, causal ore prices, system pressure, visible traces, later world-driven events) so the universe doesn't exist only for the player. Reviewed against build 13.1; drafted into `design/roadmap.md` as **v2.5 — Ambient layer** (draft, not a build target). *(Superseded the same day: see "Ambient slice accepted" above.)*
 - **World state:** the save is one file with everything on the pilot (market prices and story flags too). Wrecks in other systems and per-system pursuit heat exist only in memory and are lost on quit. New code: a `world` section in the same save, written at dock. Old saves must migrate (the 12.4 playtesters), not be discarded.
 - **On-grid vs off-grid:** already the build's model. Only the current system exists as ships, rebuilt on every jump; pursuit already keeps per-system numbers and catches them up on return. "On-grid" means the current system, so the actor cap is per system.
 - **AI:** haulers extend Haven's waypoint hauler (new: NPC warp and gate jumps). Raiders hunting haulers reuse the enemy AI's NPC targeting (M2's raiders already go for the convoy). Patrols are a new allied behaviour.

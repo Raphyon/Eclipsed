@@ -26,36 +26,23 @@ See `design/v1-design-spec.md`. Story: intro arc "Static".
 - Free Reach Compact joins: mining colonies, mining/survey jobs from agent "Old Jory" Teague. Standing with them.
 - Story: lanternite foreshadowing only (no act). Rare ore scan anomaly and Jory flavour text; finding one also counts toward the Act 1 trigger.
 
-## v2.5 — Ambient layer (draft, 2026-12-04)
-Draft from the ambient-layer proposal, reviewed against build 13.1 (decision log 2026-12-04). Not a build target until accepted. Tunables in `data/balance.tres`.
+## Ambient slice: after v2 step 1, before mining (builds 14.x)
+Accepted 2026-12-04 (decision log "Ambient slice accepted"). Full rules: `design/ambient-layer-proposal.md`. Tunables in `data/balance.tres`.
 
-**Goal:** the world has its own actors with their own reasons; what they do leaves visible traces and changes the player's decisions. Danger levels stay fixed; this layer adds a bounded modifier on top and no new activity.
+**Goal:** NPCs with their own jobs move through the systems, fight, die and leave traces whether the player is there or not. Danger levels stay fixed; danger 0 stays safe at any pressure; no new activity.
 
-**Rules**
-- Simulate only what the player can see or what changes a decision. Systems other than the current one are numbers, never ships.
-- Every price movement and spawn change has a cause the player could find.
-- Danger 0 stays fully safe at any pressure: no raids, no hostile spawns at undock.
-- Player weapons on an ambient civilian are a civilian incident (rule built in 12.4); NPC fire never is.
+**In this slice**
+- **Part A, ambient actors:** civilian haulers (danger 0–3), Concord patrols (0–2), Tithe raider groups (2–4); pursuit scouts unchanged. The current system is real ships (cap 8); other systems are records on a world tick, with encounters resolved by weighted rolls. Destroyed actors respawn at home.
+- **Part C-lite, system pressure:** Tithe ↔ Concord per system (Haven fixed +1, Ember 0, Thornwall −0.4, Deadreach −0.8), bounded effect on spawn mix and rolls, drifting back to the default. Never changes danger, sites, pursuit or pay.
+- **Part D, visible traces:** gate traffic, ambient fights, distress calls (real ships far away in your system), persistent wrecks saved with the world, chatter, scouts visible at gates before the alert, station traffic at Haven.
+- **Player rules:** last-hit bounties from the player, drones and wingmen only; patrols have their own flag and never pay you. Ambient raider groups trigger a range alert + countdown that beats the slowest hull. Ambient haulers and patrols are civilians under the 12.4 incident rule. "Traffic" overview tab.
+- **World save:** a `world` section in the save file, written at dock; 12.4 and 13.1 saves migrate. Docking advances the world by capped catch-up ticks.
 
-**Order (split by what each part needs)**
-1. **After v2 step 4 (raids exist):**
-   - **World save:** a `world` section in the save file, written at dock (pressure, persistent wrecks, off-system heat). Old saves migrate; they are not discarded.
-   - **Part C, system pressure:** one Tithe ↔ Concord value per system (−1…+1, per-system default), moved by NPC outcomes and player actions, drifting back to the default, clamped. Changes ambient spawn mix, raid frequency and hauler survival within bounds; never the danger level. Pressure feeds site composition through `balance.tres` and is an input to the bot sims.
-   - **Part D, visible traces:** comms chatter by system state; distress calls (an ambient ship under attack near the player becomes a short optional site); persistent wrecks from off-system fights (saved, lootable, never own-wreck rules); band −2 scouts visible at a gate before the alert (the countdown stays).
-   - **Time while docked:** docking advances the world by a fixed, capped catch-up (deterministic; same pattern as pursuit heat catching up when you return).
-2. **After v2 step 8 (Hearthstone gives a second station):**
-   - **Part A, ambient traffic:** Concord patrols (new allied behaviour), civilian haulers (Haven's waypoint hauler plus NPC warp and gate jumps), Tithe raider groups hunting haulers and miners in danger 1+ (existing enemy AI pointed at NPC targets), Free Reach barges. Real ships in the current system, capped per system; elsewhere a record (route position, cargo, health) advanced per tick, encounters resolved by a roll weighted by pressure.
-   - **Part B, causal ore prices:** a market per station (today there's one global market); ore price = base × f(stock vs target), clamped, through the market's per-item price lookup. Miners add stock, haulers move it, raider kills remove it. Other items keep v1 drift. Stations are never self-sufficient, so the player has a role.
-3. **Later (after supply/demand and crime, v3+): Part E.** Reyne jobs named after real events; multi-phase dynamic events triggered by simulation state, length set by participation, results written back into pressure and stock. Each event needs something normal jobs don't have.
+**Required tests:** a 30-minute world-session bot scenario plus ambient telemetry events (the only perception check without outside players); the civilian scenario with haulers and patrols in the fight, confirming wingmen and drones never start fights; hours-to-Warden within ±15% of 13.1's 2.8 h lazy (`ambient_bounty_scale` first if not).
 
-**Pass criteria (numbers after telemetry)**
-- Perception (human): in 30 min at danger 1–2, the player sees N ambient events they didn't cause.
-- Causality (bots): clearing raiders in a system lowers its ore price and raider share; ignoring it does the reverse.
-- Safety: danger 0 never shows hostile spawns at undock at any pressure; raid alerts still beat the slowest hull's warp-out.
-- Income: net income per hour still rises with danger at every pressure value.
-- Performance: the per-system actor cap keeps frame time in budget in the largest fight.
+**After it passes:** a new playtest build (12.4 isn't patched). Then v2 step 2 (mining).
 
-**Risks:** invisible simulation (cut what can't be seen or acted on); ambient ships cluttering combat (overview filters, the civilian bot check); pressure snowballing (drift-back and clamps, measured); balance drift from spawn-mix changes (small effects first, re-measure); scope (A–D are one slice, E waits).
+**Later parts:** Part B (causal ore prices) after Hearthstone gives a second station and per-station markets; Part E (world-driven jobs and events) after supply/demand and crime.
 
 ## v3 — Crime + Act 1
 - Crime/security status: policed space, outlaw path, pirate havens, a way back (bribes, amnesty contracts).

@@ -122,6 +122,7 @@ Relative 1–5 ratings; real numbers set in build step 1. Warp-out times for v1 
 
 ## Order of build (draft)
 1. Damage types + weapon base stats + hull bonuses + speed ladder + Warden light-drone bay + range/tracking rework, retrofitted into v1 weapons/enemies/resists/hulls; re-measure v1 balance (bots; Striker by user playtest). — **built 2026-12-03, build 13.1** (numbers and measurements: decision log "v2 step 1 built"; Striker playtest still to do).
+*(Between 1 and 2: the ambient slice, builds 14.x — `design/roadmap.md`, `design/ambient-layer-proposal.md`.)*
 2. Mining modules + belts in existing systems + 3 ore types; Haven AFK mining.
 3. Ore market (sell + buy at markup).
 4. Danger 1+ belts: Tithe raid behaviour + heat while mining.
