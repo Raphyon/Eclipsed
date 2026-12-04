@@ -2,6 +2,11 @@
 
 Dated decisions that change other docs. Newest first. When a decision here conflicts with an older doc, this log wins until the doc is updated.
 
+## 2026-12-04 — Raider Hideout bounties raised (user)
+- **Call:** Raider Hideout (danger 0) raiders pay **7,500 cr each**, so one site buys at least one new gun at the start (Light Autocannon 12k). `site_bounty_scale[0]` 0.44 → **2.5** (raider 3,000 × 1.0 × 2.5). Danger-0 Reyne job kills use the same scale.
+- **Measured (sim, 12 seeds):** a Hideout clear pays about 35k (was ~10.5k). Lazy cr/h at danger 0: Corvette + M1 cannon 122k → 409k; Patrol Frigate 178k → 597k (Ember sites 200k). Danger-0 jobs 157k → 549k.
+- **Consequences, open:** income no longer rises with danger: Haven now out-earns Ember (and Thornwall for the Frigate). Lazy hours to a fitted Warden drop 2.82 h → **1.93 h** (−32%, outside the ±15% guard); optimal unchanged at 0.69 h. Needs a follow-up call (raise danger 2–3 pay, raise prices, or accept).
+
 ## 2026-12-04 — Build 14.1: traffic you can see
 - **Built:** civilian haulers on routes with gate jumps (danger 0–3, Thornwall rare), Concord patrols cycling gates (Haven, Ember), "Traffic" overview tab, current system = real ships capped at 8. No combat between ambient ships, no world tick yet. Details: `design/ambient-layer-proposal.md`, "Built so far".
 - **Replaces the Haven waypoint hauler** (system extras "hauler" removed): Haven's civilian haulers are now ambient traffic with the same name and civilian wiring.
