@@ -60,7 +60,13 @@ This is the part that makes it feel alive. If budget runs short, D ships before 
 
 ## Rules the player will hit
 - **Bounties (call 3):** no damage tally. The last-hit rule stays, but only hits from the player, their drones and their wingmen count. Concord patrols get their **own flag** (not "friendly" like the M2 convoy) and never pay you; a raider killed by a patrol pays nothing. Player-side kills count as Tithe kills (standing and heat) on the existing formula.
-- **Ambient raider alert (call 5):** a hostile ambient raider group coming within a set range of the player in danger 2+ triggers an alert and countdown, alongside pursuit's. The countdown must still beat the slowest hull's warp-out.
+- **Patrol last-hit farm (follow-up 2026-12-04):** last-hit bounties let a player shadow patrols and take kills for little risk. Measured by a required test (below). **Fallback if the farm beats Ember sites:** a raider that a patrol has hit at all pays the player nothing (a `hit_by_patrol` flag on the raider, set on the patrol's first hit; not a damage tally).
+- **Ambient raider targeting and alert (follow-up 2026-12-04, replaces call 5's range trigger):**
+  - Raider groups target **haulers first**.
+  - A group switches to the player only if (a) the player shoots one of its ships, or (b) the player is the nearest valid target and within `ambient_aggro_range`.
+  - The alert + countdown fires when a group **commits** to the player, not when it comes in range. A group only commits through (b) from far enough away that the countdown beats the slowest hull's warp-out: `ambient_aggro_range` ≥ group speed × countdown, and the countdown > the slowest hull's warp-out (checked by test).
+  - Through (a) the player chose the fight: the alert still fires, but the warp-out guarantee doesn't apply (the group is already in weapon range). *(Claude Code note, to confirm.)*
+  - **`ambient_alert_cooldown`** per system (start 5 min) is a backstop against alert spam. *(Claude Code reading, to confirm:)* during the cooldown, other groups in that system don't commit to the player through (b), so no group attacks without an alert; (a) still applies.
 - **Concord incidents:** ambient haulers and patrols are civilians under the 12.4 rule (own weapons only, −1.0 per incident, floor −5). NPC fire never counts.
 - **Wreck looting:** any ambient wreck can be looted without a standing cost. Flag for v3 crime (looting civilian wrecks in policed space may become a crime).
 - **Wingmen and drones** only attack what the player locks; they never start fights with ambient ships on their own.
@@ -78,13 +84,15 @@ Saves happen only at stations. **Docking advances the world by a fixed number of
 ## Interference with existing balance (must measure)
 - **Extra income:** ambient raider bounties and wrecks are new money. Rule: net income per hour still rises with danger, and lazy-bot hours-to-Warden stays within ±15% of **13.1's 2.8 h** (call 1). If not, cut `ambient_bounty_scale` (start 0.5) before touching anything else.
 - **Faster Tithe standing loss** → pursuit sooner. Re-check kills-to-−2.
-- **Raid alert vs slowest hull:** see the ambient raider alert rule.
+- **Raid alert vs slowest hull:** see the ambient raider targeting and alert rule.
 - **Accidental Concord incidents:** re-run `tests/civilian_scenario.tscn` with ambient traffic (haulers and patrols) in the fight during M2 and a generated site. Target: 0 incidents for lazy and optimal bots, and wingmen and drones never start a fight with an ambient ship.
 
 ## Tests (required, call 7)
 There are no outside players for this slice, so these are the only perception check:
 - **World-session bot scenario (new):** 30-minute bot sessions in Ember/Thornwall with the world running.
 - **Ambient telemetry events (new):** every ambient event that reaches the player's system, overview or comms is logged.
+- **Patrol last-hit farm (new):** an optimal-bot world session that follows patrols in Ember and only takes last hits. Compare its net ISK/h with Ember sites (same bot). If the farm pays more, apply the `hit_by_patrol` fallback and re-measure.
+- **Ambient alert timing (new):** every commit through (b) happens from at least speed × countdown away, every alert beats the slowest hull's warp-out, and no group commits without an alert; alerts per system respect `ambient_alert_cooldown`.
 
 ## Pass criteria
 - **Perception (measurable):** in a 30-minute bot session in Ember/Thornwall, ≥ 6 ambient events the player didn't cause, of ≥ 3 different kinds (traffic, fight, distress, wreck, chatter), counted from telemetry.
