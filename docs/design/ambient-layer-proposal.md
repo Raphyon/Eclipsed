@@ -65,8 +65,8 @@ This is the part that makes it feel alive. If budget runs short, D ships before 
   - Raider groups target **haulers first**.
   - A group switches to the player only if (a) the player shoots one of its ships, or (b) the player is the nearest valid target and within `ambient_aggro_range`.
   - The alert + countdown fires when a group **commits** to the player, not when it comes in range. A group only commits through (b) from far enough away that the countdown beats the slowest hull's warp-out: `ambient_aggro_range` ≥ group speed × countdown, and the countdown > the slowest hull's warp-out (checked by test).
-  - Through (a) the player chose the fight: the alert still fires, but the warp-out guarantee doesn't apply (the group is already in weapon range). *(Claude Code note, to confirm.)*
-  - **`ambient_alert_cooldown`** per system (start 5 min) is a backstop against alert spam. *(Claude Code reading, to confirm:)* during the cooldown, other groups in that system don't commit to the player through (b), so no group attacks without an alert; (a) still applies.
+  - Through (a) the player chose the fight: the alert still fires, but the warp-out guarantee doesn't apply (the group is already in weapon range). *(Confirmed by the user 2026-12-04.)*
+  - **`ambient_alert_cooldown`** per system (start 5 min) is a backstop against alert spam. *(Confirmed by the user 2026-12-04:)* during the cooldown, other groups in that system don't commit to the player through (b), so no group attacks without an alert; (a) still applies.
 - **Concord incidents:** ambient haulers and patrols are civilians under the 12.4 rule (own weapons only, −1.0 per incident, floor −5). NPC fire never counts.
 - **Wreck looting:** any ambient wreck can be looted without a standing cost. Flag for v3 crime (looting civilian wrecks in policed space may become a crime).
 - **Wingmen and drones** only attack what the player locks; they never start fights with ambient ships on their own.
