@@ -7,6 +7,7 @@ Exported 2026-12-03.
 - design/balance-and-pursuit.md — balance method, danger levels, faction pursuit, alert/escape
 - design/intro-arc-static.md — intro arc "Static" (v1 build step 10)
 - design/roadmap.md — v2+ outline
+- design/ambient-layer-proposal.md — PROPOSAL (not a build target): ambient traffic, causal ore prices, system pressure, world-driven events; for review
 - design/story-overview.md — master story ("The Lantern")
 - design/story-finale.md — Act 4 citadel assault
 - design/factions-and-characters.md — factions, characters, portrait art spec
