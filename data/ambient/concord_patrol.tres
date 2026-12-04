@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AmbientActorData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ambient_actor_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/hulls/patrol_frigate.tres" id="2"]
+[ext_resource type="Resource" path="res://data/modules/light_autocannon.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/data/module_data.gd" id="4"]
+
+[resource]
+script = ExtResource("1")
+id = "concord_patrol"
+display_name = "Concord Patrol"
+faction = "concord_authority"
+job = "patrol"
+hull = ExtResource("2")
+fit = Array[ExtResource("4")]([ExtResource("3"), ExtResource("3")])
+group_min = 2
+group_max = 3
+patrols = {"haven": 1, "ember": 1}

@@ -22,6 +22,8 @@ func kind_label() -> String:
 	match kind:
 		Kind.SHIP:
 			if get("hostile"): return "Hostile"
+			if get("ambient") == "haul": return "Hauler"
+			if get("ambient") == "patrol": return "Patrol"
 			if get("friendly"): return "Drone" if has_meta("drone_data") else ("You" if is_in_group("player") else "Wingman")
 			return "Ship"
 		Kind.STATION: return "Station"

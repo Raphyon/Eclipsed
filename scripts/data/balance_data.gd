@@ -175,3 +175,15 @@ extends Resource
 @export var standing_decay: Dictionary = {}
 ## ...once you haven't killed one of theirs for this long (s).
 @export var standing_decay_delay: float = 0.0
+
+## --- Ambient slice (14.x) ---
+## Ambient ships in the current system at most; more arrivals wait at the gate.
+@export var ambient_cap: int = 8
+## Seconds between hauler arrivals per unit of route weight through a system (Haven ~2 → every 60 s).
+@export var ambient_hauler_interval: float = 120.0
+## Haulers stop this long [min, max] s in a turnaround system before heading back.
+@export var ambient_hauler_stop: Array = [20.0, 45.0]
+## Concord patrols sit at each gate / station this long [min, max] s.
+@export var ambient_patrol_dwell: Array = [30.0, 60.0]
+## A destroyed patrol is replaced after this long (s).
+@export var ambient_respawn: float = 180.0

@@ -224,6 +224,14 @@ Design: [docs/design/intro-arc-static.md](docs/design/intro-arc-static.md) (buil
   - **Range matters:** autocannons are short-range (optimal 900 m, falloff 2 km), lasers reach
     (3 km + 1.2 km) but track poorly up close. Fight head-on with autocannons; keep range with
     lasers. Raiders close in, Tithe Heavies hold at laser range.
+- **Ambient slice, build 14.1: traffic you can see.** Civilian haulers fly their routes (Haven
+  Station → gate → Ember → back; rarely on to Thornwall), undocking, warping, jumping gates and
+  docking. A Concord patrol (2–3 Patrol Frigates) cycles the gates (and station) of Haven and of
+  Ember. Real ships in the current system only, capped at `ambient_cap` (8); arrivals over the cap
+  wait. New **Traffic** overview tab (light blue); traffic never shows on Combat. Haulers and patrols
+  are civilians under the 12.4 incident rule. Patrols carry their own `ambient` flag, not `friendly`,
+  so their kills never pay you. No combat between them yet, and no world tick: other systems keep
+  nothing until 14.2. Actor data: `data/ambient/`; manager: `scripts/world/ambient.gd`.
 - Hulls have an **acquisition** field (buy / build / both); the market only sells buyable hulls.
 - Story state will live on the pilot (the save profile), never on a ship.
 
@@ -247,7 +255,8 @@ Design: [docs/design/intro-arc-static.md](docs/design/intro-arc-static.md) (buil
     godot --headless --path . res://tests/arc_scenario.tscn     # the whole intro arc, end to end
     godot --headless --path . res://tests/pursuit_scenario.tscn # Red Tithe pursuit (step 12)
     godot --headless --path . res://tests/playtest_scenario.tscn # telemetry, F9 feedback, report zip
-    godot --headless --fixed-fps 60 --path . res://tests/civilian_scenario.tscn -- runs=6  # Concord civilian incidents, M2 bot check
+    godot --headless --fixed-fps 60 --path . res://tests/civilian_scenario.tscn -- runs=6  # Concord civilian incidents; M2 + Ember site bots with traffic in the fight
+    godot --headless --fixed-fps 60 --path . res://tests/ambient_scenario.tscn -- minutes=8  # ambient traffic: routes, gates, patrols, cap, Traffic tab
     godot --headless --path . -s res://tests/probe_arc.gd       # arc balance probe (prints, no pass/fail)
 
 ## Layout

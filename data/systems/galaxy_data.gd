@@ -15,7 +15,6 @@ const SYSTEMS := {
 		"station": {"name": "Haven Station", "pos": Vector2(0, 0)},
 		"gates": {"ember": Vector2(42000, -18000)},
 		"belts": [{"name": "Haven Belt", "pos": Vector2(-6000, 3500), "count": 9}],
-		"extras": ["hauler"],
 	},
 	"ember": {
 		"name": "Ember", "danger": 2, "radius": 60000.0, "map": Vector2(0.42, 0.45),

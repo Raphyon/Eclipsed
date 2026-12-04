@@ -19,7 +19,9 @@ var view: SystemView
 
 var _overview: Tree
 var _overview_tabs: TabBar
-const OVERVIEW_TABS := ["General", "Combat", "Travel", "All"]
+## Ambient traffic (haulers, patrols) on the Overview.
+const AMBIENT_COLOR := Color(0.55, 0.8, 1.0)
+const OVERVIEW_TABS := ["General", "Combat", "Travel", "Traffic", "All"]
 var _sel_name: Label
 var _sel_info: Label
 var _sel_buttons: Array[Button] = []
@@ -889,7 +891,7 @@ func _refresh_overview() -> void:
 		var locked := ship != null and p != null and p.is_locked(ship)
 		var hostile := ship != null and ship.hostile
 		it.set_text(1, ("► " if locked else "") + o.display_name)
-		var col := Color(1.0, 0.45, 0.38) if hostile else (Color(0.5, 1.0, 0.6) if ship and ship.friendly else Color(0.9, 0.9, 0.9))
+		var col := Color(1.0, 0.45, 0.38) if hostile else (Color(0.5, 1.0, 0.6) if ship and ship.friendly else (AMBIENT_COLOR if ship and ship.ambient != "" else Color(0.9, 0.9, 0.9)))
 		if o is CombatSite:
 			col = Color(1.0, 0.7, 0.4)
 		for c in 3:
@@ -931,6 +933,7 @@ func _overview_shows(o: SpaceObject, tab: int) -> bool:
 		0: return o.kind != SpaceObject.Kind.ASTEROID and not friendly  # General
 		1: return hostile  # Combat (wrecks show on General and All)
 		2: return travel  # Travel
+		3: return ship != null and ship.ambient != ""  # Traffic: haulers and patrols (never on Combat)
 	return true  # All
 
 

@@ -51,7 +51,7 @@ func _draw() -> void:
 		# Bracket stays visible when the object is tiny on screen.
 		var r := maxf(obj.radius, 10 * px) + 6 * px
 		var friend := ship != null and ship.friendly and ship != player
-		var col := Color(1, 0.85, 0.3) if is_sel else (Color(1.0, 0.4, 0.35, 0.8) if hostile else (Color(0.45, 1.0, 0.55, 0.75) if friend else Color(0.7, 0.75, 0.85, 0.5)))
+		var col := Color(1, 0.85, 0.3) if is_sel else (Color(1.0, 0.4, 0.35, 0.8) if hostile else (Color(0.45, 1.0, 0.55, 0.75) if friend else (Color(0.55, 0.8, 1.0, 0.6) if ship and ship.ambient != "" else Color(0.7, 0.75, 0.85, 0.5))))
 		# Ships that have us locked: thin red line to us (EVE shows who's targeting you).
 		if ship and ship != player and ship.is_locked(player):
 			draw_dashed_line(ship.position, player.position, Color(1.0, 0.3, 0.25, 0.45), px, 6 * px)

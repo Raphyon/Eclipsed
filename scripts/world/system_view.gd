@@ -25,6 +25,7 @@ var hud: Hud
 var effects: Effects
 var missions: MissionRunner
 var pursuit: Pursuit
+var ambient: AmbientTraffic
 var telemetry: Telemetry
 ## The current system's station (null in systems without one).
 var station: SpaceObject
@@ -92,6 +93,9 @@ func _ready() -> void:
 	pursuit = Pursuit.new()
 	pursuit.view = self
 	add_child(pursuit)
+	ambient = AmbientTraffic.new()
+	ambient.view = self
+	add_child(ambient)
 	_build_system(GalaxyData.START)
 
 	var overlay := OrderOverlay.new()
@@ -161,17 +165,10 @@ func _build_system(id: String) -> void:
 		wreck.owner_is_player = w.owner
 		world.add_child(wreck)
 	_stored_wrecks.erase(id)
-	if d.get("extras", []).has("hauler"):
-		_respawning(func():
-			var ai := PatrolAI.new()
-			ai.waypoints = PackedVector2Array([Vector2(2500, 1500), Vector2(8000, -3200), Vector2(-4000, 2500), Vector2(-1500, -2500)])
-			var h := _spawn_ship("res://data/hulls/hauler.tres", "Civilian Hauler", Vector2(2500, 1500), [], ai)
-			h.faction = Factions.CONCORD  # A Concord civilian.
-			h.attacked.connect(_on_civilian_attacked.bind(h))
-			h.destroyed.connect(_on_civilian_destroyed)
-			return h)
 	for i in int(Balance.d().sites_per_system.get(current_system, 2)):
 		_spawn_generated_site()
+	if ambient:
+		ambient.on_system_entered()
 	if missions:
 		missions.on_system_built()
 	if pursuit:

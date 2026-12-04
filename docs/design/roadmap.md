@@ -29,6 +29,8 @@ See `design/v1-design-spec.md`. Story: intro arc "Static".
 ## Ambient slice: after v2 step 1, before mining (builds 14.x)
 Accepted 2026-12-04 (decision log "Ambient slice accepted"). Full rules: `design/ambient-layer-proposal.md`. Tunables in `data/balance.tres`.
 
+**Build order:** 14.1 traffic you can see (**built**) · 14.2 world underneath (world tick, records, `world` save section + migration, catch-up on dock) · 14.3 raiders (targeting, patrols vs raiders, bounty rules, commit + alert + cooldown) · 14.4 traces (wrecks, distress, chatter, scouts at gates, Haven station traffic) · 14.5 pressure (then the world-session perception / causality / income runs).
+
 **Goal:** NPCs with their own jobs move through the systems, fight, die and leave traces whether the player is there or not. Danger levels stay fixed; danger 0 stays safe at any pressure; no new activity.
 
 **In this slice**

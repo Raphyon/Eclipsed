@@ -2,6 +2,8 @@
 
 Status: **accepted 2026-12-04** with the user's calls on Claude Code's review (decision log 2026-12-04, "Ambient slice accepted"). Replaces the 2026-12-03 version (v2.5) and the first 2026-12-04 revision ("v1 step 13"). **Build slot: the ambient slice, after v2 step 1 (build 13.1) and before mining (v2 step 2), built as 14.x.** No v1 spec amendment. All tunables go in `data/balance.tres`.
 
+**Build status:** 14.1 (traffic you can see) built 2026-12-04; see "Built so far" at the end.
+
 ## Problem
 The universe exists only for the player. Sites spawn when you arrive, enemies wait to be shot, pursuit only hunts you, and price drift is random noise. Nothing happens without the player, and nothing has a cause. More balance tuning doesn't fix that.
 
@@ -114,3 +116,8 @@ After 14.x passes, make a **new playtest build** for outside players. 12.4 is no
 ## Later (not this slice)
 - **Part B — Causal ore prices (v2, after Hearthstone gives a second station):** station ore stock fed by miners, moved by haulers, removed by Tithe kills; price follows stock, clamped. Needs a market per station (today there is one).
 - **Part E — World-driven jobs and events (after supply/demand + crime):** Reyne jobs naming the raider group that actually hit a convoy; multi-phase system events triggered by pressure state, with outcomes written back. Events must change something normal jobs don't (a station offline, a system-wide spawn change).
+
+## Built so far
+- **14.1 Traffic you can see (2026-12-04).** Civilian haulers on station-to-station routes (`data/ambient/civilian_hauler.tres`: Haven–Ember–Haven 0.85, Haven–Ember–Thornwall–Ember–Haven 0.15). A system's hauler rate is the summed weight of the route legs through it ÷ `ambient_hauler_interval` (120 s): Haven about every 60 s, Ember about 105 s, Thornwall about 13 min, Deadreach never. In a turnaround system a hauler stops out in space (`ambient_hauler_stop` 20–45 s), then heads back. One Concord patrol (2–3 Patrol Frigates, `data/ambient/concord_patrol.tres`) is based in Haven and one in Ember; each cycles its system's gates (and station), sitting `ambient_patrol_dwell` 30–60 s at each; a destroyed patrol is replaced after `ambient_respawn` (180 s). Only the current system has ships, capped at `ambient_cap` (8); arrivals over the cap wait. Ships carry `Ship.ambient` ("haul"/"patrol"), never `friendly`, so patrol kills pay nothing. Traffic tab on the Overview; never on Combat. Telemetry: `ambient_present`, `ambient_arrive`, `ambient_leave`. **Not yet:** no world tick or records (a system's traffic is generated when you enter it and nothing is kept when you leave; 14.2), no combat between ambient ships (14.3).
+- **14.1 tests:** `tests/ambient_scenario.tscn` (8 min each in Haven and Ember: routes through gates and docking, patrols cycling, cap held, nothing hostile within 15 km of the Haven undock, Traffic tab, patrol kill pays nothing). `tests/civilian_scenario.tscn` now parks a hauler and the patrol in the fight in M2 and in generated Ember sites: 16 bot runs (lazy/optimal, with and without wingman + drones), 0 incidents, 0 hits by wingmen or drones on ambient ships.
+

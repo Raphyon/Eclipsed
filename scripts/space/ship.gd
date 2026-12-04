@@ -98,6 +98,9 @@ func set_layout(new_layout: Array) -> void:
 @export var friendly: bool = false
 ## Faction id (Factions); "" = none (e.g. practice drones).
 @export var faction: String = ""
+## Ambient traffic (build 14.1): "haul" or "patrol", "" otherwise. Its own flag, never `friendly`:
+## a kill made by an ambient ship never pays the player.
+@export var ambient: String = ""
 
 ## Drones carried: [{data: DroneData, shield, armor, structure}] (damage is kept).
 var drone_bay: Array = []
@@ -208,6 +211,16 @@ func cmd_warp(target: SpaceObject, distance: float) -> String:
 	if position.distance_to(dest) < Balance.d().min_warp:
 		return "Too close to warp (minimum %s)" % Fmt.distance(Balance.d().min_warp)
 	_set_order(Order.WARP, target, dest, distance)
+	return ""
+
+
+## Warp to a point in space (align first, like cmd_warp). Returns "" or why not.
+func cmd_warp_to(dest: Vector2) -> String:
+	if in_warp:
+		return "Can't warp now"
+	if position.distance_to(dest) < Balance.d().min_warp:
+		return "Too close to warp (minimum %s)" % Fmt.distance(Balance.d().min_warp)
+	_set_order(Order.WARP, null, dest, 0.0)
 	return ""
 
 

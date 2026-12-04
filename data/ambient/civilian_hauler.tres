@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="AmbientActorData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ambient_actor_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/hulls/hauler.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "civilian_hauler"
+display_name = "Civilian Hauler"
+faction = "concord_authority"
+job = "haul"
+hull = ExtResource("2")
+routes = [{"route": ["haven", "ember", "haven"], "weight": 0.85}, {"route": ["haven", "ember", "thornwall", "ember", "haven"], "weight": 0.15}]

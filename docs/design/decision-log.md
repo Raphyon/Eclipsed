@@ -2,6 +2,13 @@
 
 Dated decisions that change other docs. Newest first. When a decision here conflicts with an older doc, this log wins until the doc is updated.
 
+## 2026-12-04 — Build 14.1: traffic you can see
+- **Built:** civilian haulers on routes with gate jumps (danger 0–3, Thornwall rare), Concord patrols cycling gates (Haven, Ember), "Traffic" overview tab, current system = real ships capped at 8. No combat between ambient ships, no world tick yet. Details: `design/ambient-layer-proposal.md`, "Built so far".
+- **Replaces the Haven waypoint hauler** (system extras "hauler" removed): Haven's civilian haulers are now ambient traffic with the same name and civilian wiring.
+- **Patrol flag:** `Ship.ambient` ("haul" / "patrol"). Patrols are never `friendly`, so the existing bounty check (`last_attacker.friendly`) never pays for their kills.
+- **Choices made in the build (tunable, flag if wrong):** hauler rate set by route weight through each system (`ambient_hauler_interval` 120 s per unit; Haven ≈ 60 s, Ember ≈ 105 s); patrols stay in their home system (one each in Haven and Ember) rather than travelling; Traffic ships still show on the General tab (only Combat excludes them).
+- **Tests:** new `ambient_scenario`; `civilian_scenario` extended with a hauler and the patrol in M2 and in Ember sites (16 bot runs, 0 incidents, wingmen and drones never hit ambient ships). All unit and scene tests pass.
+
 ## 2026-12-04 — Ambient slice follow-ups (user)
 1. **Project sync:** Claude Code can't write to the claude.ai project from its session; the user copies the files over.
 2. **Patrol last-hit farm:** last-hit bounties let the player shadow patrols and take kills for little risk. **Required test added:** an optimal-bot world session that follows patrols in Ember and only takes last hits, compared with Ember sites' net/h. **Fallback** (written into the doc now): if the farm beats sites, a raider a patrol has hit at all pays the player nothing (a flag on the raider, not a damage tally).

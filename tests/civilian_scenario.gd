@@ -31,6 +31,22 @@ func go_near(pos: Vector2, off := Vector2(3000, 0)):
 func dock_now():
 	await go_near(v.station.position, Vector2(500, 0))
 	v.dock(); await frames(3)
+## Ambient traffic (14.1) in the fight: park every group, then keep one hauler and the patrol
+## ships inside the crossfire. Counts hits on them by wingmen / drones (must stay 0).
+var helper_hits := 0
+func park_traffic():
+	for g in v.ambient.groups:
+		g.plan = [{"wait": 1e9}]; g.issued = false
+		for s in g.ships:
+			if is_instance_valid(s) and not s.has_meta("watched"):
+				s.set_meta("watched", true)
+				s.attacked.connect(func(by): if by and by.friendly and by != v.player: helper_hits += 1)
+func crossfire(rng: RandomNumberGenerator):
+	var h := hauler()
+	for s in v.world.get_children():
+		if s is Ship and s.alive and (s == h or s.ambient == "patrol") and s.position.distance_to(v.player.position) > 1500.0:
+			s.in_warp = false; s.cmd_stop()
+			s.position = v.player.position + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(300.0, 1200.0)
 func incidents() -> int:
 	return FileAccess.get_file_as_string(v.telemetry.path).count("\"civilian_incident\"")
 
@@ -95,7 +111,17 @@ func run():
 		for optimal in [false, true]:
 			for i in runs:
 				total += await m2_run(optimal, helpers, i)
-	check("M2 bots never trigger an incident (%d runs, hauler parked in the fight)" % (runs * 4), total == 0, "%d incidents" % total)
+	check("M2 bots never trigger an incident (%d runs, hauler + patrol parked in the fight)" % (runs * 4), total == 0, "%d incidents" % total)
+	var st := 0
+	for helpers in [false, true]:
+		for optimal in [false, true]:
+			for i in runs:
+				st += await site_run(optimal, helpers, i)
+	check("Ember site bots never trigger an incident (%d runs, hauler + patrol in the fight)" % (runs * 4), st == 0, "%d incidents" % st)
+	check("wingmen and drones never shoot ambient ships", helper_hits == 0, "%d hits" % helper_hits)
+	if v.current_system != "haven":
+		v.player.position = v.gate_to("haven").position + Vector2(1000, 0); await frames(2)
+		v.jump(v.gate_to("haven")); await frames(5)
 	# Control: deliberately shooting an M2 convoy hauler with real weapons = exactly one incident.
 	if not v.docked: await dock_now()
 	v.profile.standings[Factions.CONCORD] = 2.0
@@ -146,10 +172,7 @@ func m2_run(optimal: bool, helpers: bool, seed: int) -> int:
 	var rng := RandomNumberGenerator.new(); rng.seed = seed * 31 + (2 if helpers else 0) + (1 if optimal else 0)
 	var t := 0.0
 	while t < 300.0 and v.player_ok():
-		var hl := hauler()
-		if hl:  # Keep the civilian in the crossfire, drifting through the fight.
-			if hl.position.distance_to(v.player.position) > 1500.0:
-				hl.position = v.player.position + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(300.0, 1200.0)
+		park_traffic(); crossfire(rng)  # Hauler and patrol drifting through the fight.
 		var hostiles := v.world.get_children().filter(func(c): return c is Ship and c.alive and c.hostile and c.position.distance_to(v.player.position) < 20000.0)
 		if hostiles.is_empty() and r().st().objective >= 3: break
 		if not hostiles.is_empty(): pilot(hostiles, optimal, helpers)
@@ -160,6 +183,35 @@ func m2_run(optimal: bool, helpers: bool, seed: int) -> int:
 	if not v.player_ok():
 		await get_tree().create_timer(Balance.d().wake_up_time + 0.3).timeout
 	r()._clear_site(); r().story().arc.state = "done"
+	return n
+
+
+## One generated Ember site with Ember traffic (a hauler and the patrol) in the fight.
+func site_run(optimal: bool, helpers: bool, seed: int) -> int:
+	if v.current_system != "ember":
+		if v.docked: v.undock(); await frames(3)
+		v.player.position = v.gate_to("ember").position + Vector2(1000, 0); await frames(2)
+		v.jump(v.gate_to("ember")); await frames(5)
+	v.profile.standings[Factions.CONCORD] = 2.0
+	v.player.shield = v.player.max_shield(); v.player.armor = v.player.max_armor(); v.player.structure = v.player.hull.structure_hp
+	var site: CombatSite = v._spawn_generated_site()  # A fresh one every run.
+	if hauler() == null: v.ambient._spawn_hauler(true)
+	await go_near(site.position, Vector2(2500, 0))
+	if helpers: v.launch_drones()
+	var inc0 := incidents()
+	var rng := RandomNumberGenerator.new(); rng.seed = seed * 37 + (2 if helpers else 0) + (1 if optimal else 0)
+	var t := 0.0
+	while t < 240.0 and v.player_ok():
+		park_traffic(); crossfire(rng)
+		var hostiles := v.world.get_children().filter(func(c): return c is Ship and c.alive and c.hostile and c.position.distance_to(v.player.position) < 20000.0)
+		if hostiles.is_empty() and t > 20.0: break
+		if not hostiles.is_empty(): pilot(hostiles, optimal, helpers)
+		await frames(1)
+		t += DT
+	var n := incidents() - inc0
+	print("  Ember site %s%s seed %d: %.0f s, %s, incidents %d" % ["optimal" if optimal else "lazy", " +drones" if helpers else "", seed, t, "alive" if v.player_ok() else "dead", n])
+	if not v.player_ok():
+		await get_tree().create_timer(Balance.d().wake_up_time + 0.3).timeout
 	return n
 
 
