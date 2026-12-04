@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Tithe Heavy"
+acquisition = "build"
+value = 0.0
+max_speed = 190.0
+align_time = 5.5
+radius = 30.0
+signature_radius = 85.0
+scan_resolution = 420.0
+lock_range = 24000.0
+max_locked_targets = 3
+high_slots = 3
+mid_slots = 2
+low_slots = 3
+powergrid = 90.0
+cpu = 220.0
+capacitor = 420.0
+capacitor_recharge_time = 110.0
+shield_hp = 450.0
+shield_resist = 0.2
+shield_recharge_time = 220.0
+armor_hp = 450.0
+armor_resist = 0.3
+structure_hp = 400.0
+structure_resist = 0.0
+color = Color(0.72, 0.22, 0.16, 1)

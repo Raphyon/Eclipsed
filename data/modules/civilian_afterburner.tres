@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PropulsionData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/propulsion_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Civilian Afterburner"
+slot = 1
+cap_use = 8.0
+cycle_time = 5.0
+speed_multiplier = 1.6
+short_label = "Afterburner"
+power = 4.0
+cpu = 15.0
+civilian = true
+value = 0.0

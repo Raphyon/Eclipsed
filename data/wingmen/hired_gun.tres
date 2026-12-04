@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/hulls/hired_gun.tres" id="2"]
+[ext_resource type="Resource" path="res://data/modules/light_autocannon.tres" id="3"]
+[ext_resource type="Resource" path="res://data/modules/small_shield_booster.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/data/module_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/modules/civilian_afterburner.tres" id="6"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Hired Gun"
+hull = ExtResource("2")
+fit = Array[ExtResource("5")]([ExtResource("3"), ExtResource("4"), ExtResource("6")])
+aggro_range = 12000.0
+orbit_range = 1500.0
+leash_range = 30000.0
+boost_below = 0.5

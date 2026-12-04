@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Striker"
+value = 450000.0
+cargo_capacity = 50.0
+max_speed = 380.0
+align_time = 2.8
+radius = 20.0
+signature_radius = 38.0
+scan_resolution = 650.0
+lock_range = 20000.0
+max_locked_targets = 3
+high_slots = 4
+mid_slots = 2
+low_slots = 3
+powergrid = 72.0
+cpu = 165.0
+drone_bay = 0
+max_active_drones = 0
+capacitor = 370.0
+capacitor_recharge_time = 50.0
+shield_hp = 330.0
+shield_resist = 0.2
+shield_recharge_time = 140.0
+armor_hp = 360.0
+armor_resist = 0.3
+structure_hp = 390.0
+structure_resist = 0.0
+color = Color(0.9, 0.85, 0.4, 1)
+bonuses = {"laser_damage": 0.1, "laser_tracking": 0.6}

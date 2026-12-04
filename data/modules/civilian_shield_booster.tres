@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShieldBoosterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shield_booster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Civilian Shield Booster"
+short_label = "Civ Booster"
+slot = 1
+civilian = true
+power = 4.0
+cpu = 18.0
+cap_use = 25.0
+cycle_time = 3.0
+amount = 22.0
+value = 0.0

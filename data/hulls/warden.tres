@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Warden"
+value = 1200000.0
+cargo_capacity = 120.0
+max_speed = 240.0
+align_time = 5.5
+radius = 34.0
+signature_radius = 90.0
+scan_resolution = 400.0
+lock_range = 26000.0
+max_locked_targets = 5
+high_slots = 4
+mid_slots = 3
+low_slots = 3
+powergrid = 110.0
+cpu = 260.0
+drone_bay = 10
+max_active_drones = 3
+capacitor = 500.0
+capacitor_recharge_time = 110.0
+shield_hp = 800.0
+shield_resist = 0.2
+shield_recharge_time = 200.0
+armor_hp = 750.0
+armor_resist = 0.35
+structure_hp = 800.0
+structure_resist = 0.0
+color = Color(0.7, 0.6, 1, 1)
+bonuses = {"resist": 0.1}
+max_drone_size = "light"

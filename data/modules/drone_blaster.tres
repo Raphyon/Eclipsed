@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Drone Blaster"
+short_label = "Blaster"
+slot = 0
+cap_use = 0.0
+cycle_time = 2.0
+damage = 12.0
+optimal = 600.0
+falloff = 1000.0
+tracking = 0.8
+signature_resolution = 30.0
+magazine = 0
+reload_time = 0.0
+value = 0.0
+damage_type = "em"
+family = "blaster"

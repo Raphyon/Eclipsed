@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Hauler"
+max_speed = 110.0
+align_time = 9.0
+radius = 45.0
+signature_radius = 220.0
+scan_resolution = 200.0
+lock_range = 15000.0
+max_locked_targets = 1
+capacitor = 400.0
+capacitor_recharge_time = 150.0
+shield_hp = 900.0
+shield_resist = 0.1
+shield_recharge_time = 300.0
+armor_hp = 700.0
+armor_resist = 0.2
+structure_hp = 1400.0
+structure_resist = 0.0
+color = Color(0.85, 0.75, 0.45, 1)

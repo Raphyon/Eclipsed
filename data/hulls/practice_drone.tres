@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Practice Drone"
+max_speed = 260.0
+align_time = 2.5
+radius = 16.0
+signature_radius = 45.0
+scan_resolution = 400.0
+lock_range = 15000.0
+max_locked_targets = 1
+capacitor = 100.0
+capacitor_recharge_time = 60.0
+shield_hp = 120.0
+shield_resist = 0.0
+shield_recharge_time = 200.0
+armor_hp = 100.0
+armor_resist = 0.0
+structure_hp = 100.0
+structure_resist = 0.0
+color = Color(0.95, 0.45, 0.4, 1)

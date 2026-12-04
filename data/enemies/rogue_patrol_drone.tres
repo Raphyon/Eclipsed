@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/hulls/rogue_patrol_drone.tres" id="2"]
+[ext_resource type="Resource" path="res://data/modules/drone_blaster.tres" id="3"]
+[ext_resource type="Script" path="res://scripts/data/module_data.gd" id="4"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Rogue Patrol Drone"
+faction = ""
+hull = ExtResource("2")
+fit = Array[ExtResource("4")]([ExtResource("3")])
+bounty = 1000.0
+loot = []
+aggro_range = 15000.0
+orbit_range = 800.0
+leash_range = 30000.0
+boost_below = 0.0

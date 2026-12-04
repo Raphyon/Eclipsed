@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ArcData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/arc_data.gd" id="s_arc"]
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Resource" path="res://data/missions/intro_static/m0_first_flight.tres" id="m0"]
+[ext_resource type="Resource" path="res://data/missions/intro_static/m1_patrol_duty.tres" id="m1"]
+[ext_resource type="Resource" path="res://data/missions/intro_static/m2_raiders_at_the_gate.tres" id="m2"]
+[ext_resource type="Resource" path="res://data/missions/intro_static/m3_hired_guns.tres" id="m3"]
+[ext_resource type="Resource" path="res://data/missions/intro_static/m4_the_salvage_crew.tres" id="m4"]
+[ext_resource type="Resource" path="res://data/missions/intro_static/m5_debrief.tres" id="m5"]
+
+[resource]
+script = ExtResource("s_arc")
+id = "intro_static"
+title = "Static"
+giver = "Lt. Tomas Reyne"
+missions = Array[ExtResource("s_mission")]([ExtResource("m0"), ExtResource("m1"), ExtResource("m2"), ExtResource("m3"), ExtResource("m4"), ExtResource("m5")])

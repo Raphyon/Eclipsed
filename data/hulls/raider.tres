@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Raider"
+max_speed = 280.0
+align_time = 3.2
+radius = 18.0
+signature_radius = 40.0
+scan_resolution = 550.0
+lock_range = 18000.0
+max_locked_targets = 2
+capacitor = 120.0
+capacitor_recharge_time = 80.0
+shield_hp = 170.0
+shield_resist = 0.15
+shield_recharge_time = 150.0
+armor_hp = 130.0
+armor_resist = 0.25
+structure_hp = 150.0
+structure_resist = 0.0
+color = Color(0.78, 0.3, 0.22, 1)
+high_slots = 2
+mid_slots = 2
+low_slots = 1
+powergrid = 30.0
+cpu = 100.0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Small Armor Plate"
+short_label = "Armor Plate"
+slot = 2
+power = 10.0
+cpu = 0.0
+armor_bonus = 120.0
+value = 7000.0

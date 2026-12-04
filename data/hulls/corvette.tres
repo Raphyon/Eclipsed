@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Corvette"
+max_speed = 320.0
+align_time = 3.0
+radius = 18.0
+signature_radius = 35.0
+scan_resolution = 600.0
+lock_range = 20000.0
+max_locked_targets = 3
+capacitor = 250.0
+capacitor_recharge_time = 45.0
+shield_hp = 300.0
+shield_resist = 0.2
+shield_recharge_time = 120.0
+armor_hp = 250.0
+armor_resist = 0.3
+structure_hp = 300.0
+structure_resist = 0.0
+color = Color(0.55, 0.8, 1, 1)
+high_slots = 2
+mid_slots = 2
+low_slots = 2
+powergrid = 40.0
+cpu = 120.0
+drone_bay = 0
+max_active_drones = 0
+value = 0.0
+cargo_capacity = 40.0

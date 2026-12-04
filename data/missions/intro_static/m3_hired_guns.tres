@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Script" path="res://scripts/data/missions/site_spec.gd" id="s_site"]
+[ext_resource type="Script" path="res://scripts/data/missions/group_spec.gd" id="s_group"]
+[ext_resource type="Script" path="res://scripts/data/missions/objective_data.gd" id="s_obj"]
+[ext_resource type="Script" path="res://scripts/data/missions/dialogue_line.gd" id="s_line"]
+[ext_resource type="Script" path="res://scripts/data/missions/reward_data.gd" id="s_reward"]
+[ext_resource type="Resource" path="res://data/enemies/tithe_heavy.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/enemies/raider.tres" id="r2"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 1
+strength = 1.15
+tag = "heavy"
+spawn = "on_accept"
+aggro_range = 15000.0
+
+[sub_resource type="Resource" id="group_2"]
+script = ExtResource("s_group")
+enemy = ExtResource("r2")
+count = 1
+strength = 1.15
+tag = "crew"
+spawn = "on_accept"
+aggro_range = 15000.0
+scatter_on = "heavy"
+
+[sub_resource type="Resource" id="group_3"]
+script = ExtResource("s_group")
+enemy = ExtResource("r2")
+count = 1
+strength = 1.15
+tag = "crew"
+spawn = "on_accept"
+aggro_range = 15000.0
+target = "wingman"
+scatter_on = "heavy"
+
+[sub_resource type="Resource" id="group_4"]
+script = ExtResource("s_group")
+enemy = ExtResource("r2")
+count = 2
+strength = 1.15
+tag = "crew"
+spawn = "tag_killed:heavy"
+orbit_range = 2500.0
+
+[sub_resource type="Resource" id="site_5"]
+script = ExtResource("s_site")
+display_name = "Tithe Staging Point"
+system = "ember"
+placement = "fixed"
+position = Vector2(-10000, -28000)
+groups = Array[ExtResource("s_group")]([SubResource("group_1"), SubResource("group_2"), SubResource("group_3"), SubResource("group_4")])
+
+[sub_resource type="Resource" id="obj_6"]
+script = ExtResource("s_obj")
+type = 7
+text = "Fit the drone bay and load drones (Alt+F, docked)"
+tutorials = PackedStringArray("fit_drones")
+
+[sub_resource type="Resource" id="obj_7"]
+script = ExtResource("s_obj")
+type = 8
+text = "Hire a wingman (your Concord voucher makes the first hire free)"
+tutorials = PackedStringArray("hire")
+
+[sub_resource type="Resource" id="obj_8"]
+script = ExtResource("s_obj")
+type = 0
+text = "Warp to the Tithe Staging Point"
+tutorials = PackedStringArray("drones")
+
+[sub_resource type="Resource" id="obj_9"]
+script = ExtResource("s_obj")
+type = 2
+text = "Destroy the Tithe heavy first"
+tag = "heavy"
+tutorials = PackedStringArray("focus")
+
+[sub_resource type="Resource" id="obj_10"]
+script = ExtResource("s_obj")
+type = 1
+text = "Destroy the remaining raiders"
+tag = "crew"
+
+[sub_resource type="Resource" id="obj_11"]
+script = ExtResource("s_obj")
+type = 6
+text = "Dock at Haven Station"
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("s_line")
+trigger = "briefing"
+speaker = "Lt. Tomas Reyne"
+text = "The raiders you hit came from somewhere. We've found their staging point: four raiders and something heavier. That's too much for one pilot. Concord will cover your first hire: use the voucher, pick someone who looks like they've survived before. Kill the big one first. Your drones and your wingman go where you point them, so point them well."
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("s_line")
+trigger = "tag_killed:heavy"
+speaker = "Lt. Tomas Reyne"
+text = "That's the anchor down. The rest will scatter. Don't let them."
+
+[sub_resource type="Resource" id="line_14"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Lt. Tomas Reyne"
+text = "That staging point was supplying more than raids. They were hauling salvage: big pieces, old pieces. I don't like it. Get some rest. I'll call you."
+
+[sub_resource type="Resource" id="reward_15"]
+script = ExtResource("s_reward")
+credits = 50000.0
+standing = {"concord_authority": 0.75, "red_tithe": -0.25}
+
+[resource]
+script = ExtResource("s_mission")
+id = "hired_guns"
+title = "Hired Guns"
+site = SubResource("site_5")
+objectives = Array[ExtResource("s_obj")]([SubResource("obj_6"), SubResource("obj_7"), SubResource("obj_8"), SubResource("obj_9"), SubResource("obj_10"), SubResource("obj_11")])
+dialogue = Array[ExtResource("s_line")]([SubResource("line_12"), SubResource("line_13"), SubResource("line_14")])
+rewards = SubResource("reward_15")
+accept_vouchers = PackedStringArray("free_wingman")

@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=24 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Script" path="res://scripts/data/missions/site_spec.gd" id="s_site"]
+[ext_resource type="Script" path="res://scripts/data/missions/group_spec.gd" id="s_group"]
+[ext_resource type="Script" path="res://scripts/data/missions/objective_data.gd" id="s_obj"]
+[ext_resource type="Script" path="res://scripts/data/missions/dialogue_line.gd" id="s_line"]
+[ext_resource type="Script" path="res://scripts/data/missions/reward_data.gd" id="s_reward"]
+[ext_resource type="Resource" path="res://data/enemies/raider.tres" id="r1"]
+[ext_resource type="Resource" path="res://data/enemies/tithe_heavy.tres" id="r2"]
+[ext_resource type="Resource" path="res://data/items/precursor_data_core.tres" id="r3"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 3
+tag = "patrol"
+spawn = "on_accept"
+aggro_range = 15000.0
+
+[sub_resource type="Resource" id="group_2"]
+script = ExtResource("s_group")
+enemy = ExtResource("r2")
+count = 1
+tag = "overseer"
+spawn = "on_accept"
+aggro_range = 15000.0
+
+[sub_resource type="Resource" id="group_3"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 2
+tag = "reinforcements"
+spawn = "tag_killed:overseer"
+
+[sub_resource type="Resource" id="site_4"]
+script = ExtResource("s_site")
+display_name = "Unknown Wreck"
+system = "thornwall"
+placement = "fixed"
+position = Vector2(52000, -12000)
+groups = Array[ExtResource("s_group")]([SubResource("group_1"), SubResource("group_2"), SubResource("group_3")])
+props = PackedStringArray("precursor_wreck")
+static_effect = true
+
+[sub_resource type="Resource" id="obj_5"]
+script = ExtResource("s_obj")
+type = 0
+text = "Warp to the unknown wreck in Thornwall"
+
+[sub_resource type="Resource" id="obj_6"]
+script = ExtResource("s_obj")
+type = 1
+text = "Destroy the salvage crew (patrol and overseer)"
+tag = "patrol,overseer"
+
+[sub_resource type="Resource" id="obj_7"]
+script = ExtResource("s_obj")
+type = 3
+text = "Survive the reinforcements"
+tag = "reinforcements"
+
+[sub_resource type="Resource" id="obj_8"]
+script = ExtResource("s_obj")
+type = 5
+text = "Recover the Precursor Data Core from the wreck (within 2.5 km, Loot)"
+item = ExtResource("r3")
+
+[sub_resource type="Resource" id="obj_9"]
+script = ExtResource("s_obj")
+type = 6
+text = "Bring the data core to Haven Station and dock"
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("s_line")
+trigger = "briefing"
+speaker = "Lt. Tomas Reyne"
+text = "Remember the salvage? We traced it. There's a wreck out past the Thornwall beacon that isn't on any chart I've ever seen, and the Tithe have a crew stripping it. Whatever it is, I want it in Concord hands before it ends up in a Tithe market. Clear them out and bring me anything that looks important."
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("s_line")
+trigger = "arrival"
+speaker = "Lt. Tomas Reyne"
+text = "...your feed's breaking up. Is that coming from the wreck? ...Never mind. Work fast."
+static_noise = true
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("s_line")
+trigger = "tag_killed:overseer"
+speaker = "Red Tithe comms"
+text = "Overseer's down! The Mother wants that core, get it out, GET IT-"
+static_noise = true
+
+[sub_resource type="Resource" id="line_13"]
+script = ExtResource("s_line")
+trigger = "item_recovered"
+speaker = "Lt. Tomas Reyne"
+text = "The static just stopped. Everywhere. Every channel. ...Bring that thing home, pilot. Now."
+
+[sub_resource type="Resource" id="reward_14"]
+script = ExtResource("s_reward")
+credits = 100000.0
+standing = {"concord_authority": 1.0, "red_tithe": -0.5}
+flags = PackedStringArray("intro_core_recovered")
+
+[resource]
+script = ExtResource("s_mission")
+id = "the_salvage_crew"
+title = "The Salvage Crew"
+site = SubResource("site_4")
+objectives = Array[ExtResource("s_obj")]([SubResource("obj_5"), SubResource("obj_6"), SubResource("obj_7"), SubResource("obj_8"), SubResource("obj_9")])
+dialogue = Array[ExtResource("s_line")]([SubResource("line_10"), SubResource("line_11"), SubResource("line_12"), SubResource("line_13")])
+rewards = SubResource("reward_14")

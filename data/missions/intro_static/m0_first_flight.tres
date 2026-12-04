@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Script" path="res://scripts/data/missions/site_spec.gd" id="s_site"]
+[ext_resource type="Script" path="res://scripts/data/missions/group_spec.gd" id="s_group"]
+[ext_resource type="Script" path="res://scripts/data/missions/objective_data.gd" id="s_obj"]
+[ext_resource type="Script" path="res://scripts/data/missions/dialogue_line.gd" id="s_line"]
+[ext_resource type="Script" path="res://scripts/data/missions/reward_data.gd" id="s_reward"]
+[ext_resource type="Resource" path="res://data/enemies/raider.tres" id="r1"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 2
+tag = "scouts"
+spawn = "on_accept"
+strength = 0.5
+always_drop = true
+
+[sub_resource type="Resource" id="site_2"]
+script = ExtResource("s_site")
+display_name = "Training Beacon"
+system = "haven"
+placement = "from_station"
+position = Vector2(-18000, 12000)
+groups = Array[ExtResource("s_group")]([SubResource("group_1")])
+
+[sub_resource type="Resource" id="obj_3"]
+script = ExtResource("s_obj")
+type = 0
+text = "Warp to the Training Beacon"
+tutorials = PackedStringArray("warp")
+
+[sub_resource type="Resource" id="obj_4"]
+script = ExtResource("s_obj")
+type = 1
+text = "Destroy the 2 Red Tithe scouts"
+tag = "scouts"
+tutorials = PackedStringArray("approach", "orbit", "lock", "weapon")
+
+[sub_resource type="Resource" id="obj_5"]
+script = ExtResource("s_obj")
+type = 4
+text = "Loot a wreck"
+tutorials = PackedStringArray("loot", "bounty")
+
+[sub_resource type="Resource" id="obj_6"]
+script = ExtResource("s_obj")
+type = 6
+text = "Return to Haven Station and dock"
+tutorials = PackedStringArray("dock")
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("s_line")
+trigger = "briefing"
+speaker = "Ship Computer"
+text = "Systems online. Welcome aboard, pilot. Flight training is loaded: one short run, then you're on your own. A beacon is marked on your overview. Warp to it."
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("s_line")
+trigger = "arrival"
+speaker = "Ship Computer"
+text = "Two Red Tithe scouts on scan. Light ships, half-crewed. Lock them and open fire."
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("s_line")
+trigger = "objective_done:1"
+speaker = "Ship Computer"
+text = "Targets destroyed. Concord has paid the bounty. Wrecks can hold cargo: loot one."
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("s_line")
+trigger = "objective_done:2"
+speaker = "Ship Computer"
+text = "Cargo secured. Bring it home: dock at Haven Station. Docking repairs the ship and saves."
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Ship Computer"
+text = "Training complete. Haven's combat sites pay Concord bounties on every Red Tithe kill. Fly, fight, get paid. Somebody out there keeps score."
+
+[sub_resource type="Resource" id="reward_12"]
+script = ExtResource("s_reward")
+
+[resource]
+script = ExtResource("s_mission")
+id = "first_flight"
+title = "Flight Training"
+giver = "Ship Computer"
+site = SubResource("site_2")
+objectives = Array[ExtResource("s_obj")]([SubResource("obj_3"), SubResource("obj_4"), SubResource("obj_5"), SubResource("obj_6")])
+dialogue = Array[ExtResource("s_line")]([SubResource("line_7"), SubResource("line_8"), SubResource("line_9"), SubResource("line_10"), SubResource("line_11")])
+rewards = SubResource("reward_12")
+start = "undock"
+skippable = true

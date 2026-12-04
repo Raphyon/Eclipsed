@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Script" path="res://scripts/data/missions/site_spec.gd" id="s_site"]
+[ext_resource type="Script" path="res://scripts/data/missions/group_spec.gd" id="s_group"]
+[ext_resource type="Script" path="res://scripts/data/missions/objective_data.gd" id="s_obj"]
+[ext_resource type="Script" path="res://scripts/data/missions/dialogue_line.gd" id="s_line"]
+[ext_resource type="Script" path="res://scripts/data/missions/reward_data.gd" id="s_reward"]
+
+[sub_resource type="Resource" id="site_1"]
+script = ExtResource("s_site")
+display_name = ""
+system = "haven"
+placement = "fixed"
+position = Vector2(0, 0)
+groups = Array[ExtResource("s_group")]([])
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Lt. Tomas Reyne"
+text = "I handed the core up the chain. Forty minutes later it was classified, and I was told I'd never seen it. I've been doing this nine years. That's never happened."
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Lt. Tomas Reyne"
+text = "There's something else. Right before it went quiet, long-range listening posts picked up a signal from deep space. Same pattern as the static. Like something heard that wreck... and answered."
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Lt. Tomas Reyne"
+text = "Officially, this is over. Unofficially: keep your ship fitted. I think we're going to need pilots who've seen that thing up close."
+
+[sub_resource type="Resource" id="reward_5"]
+script = ExtResource("s_reward")
+credits = 25000.0
+standing = {"concord_authority": 0.25}
+flags = PackedStringArray("intro_complete")
+
+[resource]
+script = ExtResource("s_mission")
+id = "debrief"
+title = "Debrief"
+site = SubResource("site_1")
+objectives = Array[ExtResource("s_obj")]([])
+dialogue = Array[ExtResource("s_line")]([SubResource("line_2"), SubResource("line_3"), SubResource("line_4")])
+rewards = SubResource("reward_5")
+auto_complete = true

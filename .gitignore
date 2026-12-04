@@ -1,0 +1,5 @@
+# Godot 4
+.godot/
+export/
+# Builds and zips are made from the repo, not stored in it
+*.zip

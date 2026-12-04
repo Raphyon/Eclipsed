@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="DroneData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/drone_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/hulls/light_drone.tres" id="2"]
+[ext_resource type="Resource" path="res://data/modules/drone_blaster.tres" id="3"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Light Combat Drone"
+short_label = "Light Drone"
+hull = ExtResource("2")
+weapon = ExtResource("3")
+attack_orbit = 500.0
+value = 6000.0

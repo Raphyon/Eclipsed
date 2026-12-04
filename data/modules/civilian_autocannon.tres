@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Civilian Autocannon"
+short_label = "Civ Cannon"
+slot = 0
+civilian = true
+power = 4.0
+cpu = 5.0
+cap_use = 0.0
+cycle_time = 2.0
+damage = 22.0
+optimal = 800.0
+falloff = 1700.0
+tracking = 0.45
+signature_resolution = 40.0
+magazine = 0
+reload_time = 0.0
+value = 0.0
+family = "autocannon"

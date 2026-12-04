@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ShipHull" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_hull.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Light Drone"
+max_speed = 650.0
+align_time = 1.2
+radius = 7.0
+signature_radius = 20.0
+scan_resolution = 2500.0
+lock_range = 15000.0
+max_locked_targets = 1
+capacitor = 50.0
+capacitor_recharge_time = 30.0
+shield_hp = 45.0
+shield_resist = 0.0
+shield_recharge_time = 200.0
+armor_hp = 35.0
+armor_resist = 0.0
+structure_hp = 35.0
+structure_resist = 0.0
+color = Color(0.5, 1, 0.6, 1)
+high_slots = 1

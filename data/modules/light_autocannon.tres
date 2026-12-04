@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/charges/projectile_ammo_s.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Light Autocannon"
+slot = 0
+cap_use = 0.0
+cycle_time = 2.0
+damage = 30.0
+optimal = 900.0
+falloff = 2000.0
+tracking = 0.45
+signature_resolution = 40.0
+magazine = 40
+reload_time = 5.0
+short_label = "Autocannon"
+power = 6.0
+cpu = 8.0
+charge = ExtResource("2")
+value = 12000.0
+family = "autocannon"

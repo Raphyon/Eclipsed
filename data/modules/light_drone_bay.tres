@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Light Drone Bay"
+short_label = "Drone Bay"
+slot = 1
+value = 9000.0
+power = 5.0
+cpu = 20.0
+drone_bay_bonus = 2
+drone_active_bonus = 2

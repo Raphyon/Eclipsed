@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Script" path="res://scripts/data/missions/site_spec.gd" id="s_site"]
+[ext_resource type="Script" path="res://scripts/data/missions/group_spec.gd" id="s_group"]
+[ext_resource type="Script" path="res://scripts/data/missions/objective_data.gd" id="s_obj"]
+[ext_resource type="Script" path="res://scripts/data/missions/dialogue_line.gd" id="s_line"]
+[ext_resource type="Script" path="res://scripts/data/missions/reward_data.gd" id="s_reward"]
+[ext_resource type="Resource" path="res://data/enemies/raider.tres" id="r1"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 3
+tag = "wave1"
+spawn = "objective:1"
+target = "convoy"
+always_drop = true
+
+[sub_resource type="Resource" id="group_2"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 2
+tag = "wave2"
+spawn = "tag_killed:wave1"
+always_drop = true
+
+[sub_resource type="Resource" id="site_3"]
+script = ExtResource("s_site")
+display_name = "Convoy Ambush"
+system = "haven"
+placement = "near_gate"
+position = Vector2(-12000, 4000)
+groups = Array[ExtResource("s_group")]([SubResource("group_1"), SubResource("group_2")])
+gate_to = "ember"
+props = PackedStringArray("convoy")
+
+[sub_resource type="Resource" id="obj_4"]
+script = ExtResource("s_obj")
+type = 0
+text = "Warp to the convoy at the Ember gate"
+
+[sub_resource type="Resource" id="obj_5"]
+script = ExtResource("s_obj")
+type = 1
+text = "Destroy the first raider wave"
+tag = "wave1"
+
+[sub_resource type="Resource" id="obj_6"]
+script = ExtResource("s_obj")
+type = 1
+text = "Destroy the second raider wave"
+tag = "wave2"
+tutorials = PackedStringArray("keep_at_range", "capacitor")
+
+[sub_resource type="Resource" id="obj_7"]
+script = ExtResource("s_obj")
+type = 4
+text = "Loot at least one raider wreck"
+tutorials = PackedStringArray("loot", "bounty")
+
+[sub_resource type="Resource" id="obj_8"]
+script = ExtResource("s_obj")
+type = 6
+text = "Dock at Haven Station"
+tutorials = PackedStringArray("market")
+
+[sub_resource type="Resource" id="line_9"]
+script = ExtResource("s_line")
+trigger = "briefing"
+speaker = "Lt. Tomas Reyne"
+text = "Red Tithe. You'll hear that name a lot out here. They're hitting a supply convoy at the gate: five raiders in two waves, light ships, fast. Don't sit still. Watch your capacitor: run dry and you're a target with no teeth."
+
+[sub_resource type="Resource" id="line_10"]
+script = ExtResource("s_line")
+trigger = "objective_done:0"
+speaker = "Red Tithe comms"
+text = "Tithe's due, little Concord boat. Pay up or pay out."
+
+[sub_resource type="Resource" id="line_11"]
+script = ExtResource("s_line")
+trigger = "convoy_lost"
+speaker = "Lt. Tomas Reyne"
+text = "We lost the convoy. Finish them anyway. Somebody's going to pay for those haulers."
+
+[sub_resource type="Resource" id="line_12"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Lt. Tomas Reyne"
+text = "Convoy's intact, and you've seen your first Tithe up close. They'll remember you now. That's not nothing. I've loaned you a drone bay and a couple of drones from stores. Fit them. And go look at the market: that corvette won't survive what comes next."
+
+[sub_resource type="Resource" id="reward_13"]
+script = ExtResource("s_reward")
+credits = 75000.0
+standing = {"concord_authority": 0.5, "red_tithe": -0.25}
+items = {"res://data/modules/light_drone_bay.tres": 1, "res://data/drones/light_combat_drone.tres": 2}
+
+[resource]
+script = ExtResource("s_mission")
+id = "raiders_at_the_gate"
+title = "Raiders at the Gate"
+site = SubResource("site_3")
+objectives = Array[ExtResource("s_obj")]([SubResource("obj_4"), SubResource("obj_5"), SubResource("obj_6"), SubResource("obj_7"), SubResource("obj_8")])
+dialogue = Array[ExtResource("s_line")]([SubResource("line_9"), SubResource("line_10"), SubResource("line_11"), SubResource("line_12")])
+rewards = SubResource("reward_13")

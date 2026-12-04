@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/hulls/tithe_heavy.tres" id="2"]
+[ext_resource type="Resource" path="res://data/modules/light_autocannon.tres" id="3"]
+[ext_resource type="Resource" path="res://data/modules/light_pulse_laser.tres" id="4"]
+[ext_resource type="Resource" path="res://data/modules/small_shield_booster.tres" id="5"]
+[ext_resource type="Script" path="res://scripts/data/module_data.gd" id="6"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Tithe Heavy"
+faction = "red_tithe"
+hull = ExtResource("2")
+fit = Array[ExtResource("6")]([ExtResource("4"), ExtResource("5")])
+bounty = 15000.0
+loot = [{"item": "res://data/charges/projectile_ammo_s.tres", "chance": 0.9, "min": 100, "max": 250}, {"item": "res://data/modules/small_armor_repairer.tres", "chance": 0.25, "min": 1, "max": 1}, {"item": "res://data/modules/gyrostabilizer.tres", "chance": 0.15, "min": 1, "max": 1}]
+aggro_range = 15000.0
+orbit_range = 2800.0
+leash_range = 30000.0
+boost_below = 0.5

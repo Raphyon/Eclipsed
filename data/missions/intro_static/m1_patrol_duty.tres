@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="MissionData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/missions/mission_data.gd" id="s_mission"]
+[ext_resource type="Script" path="res://scripts/data/missions/site_spec.gd" id="s_site"]
+[ext_resource type="Script" path="res://scripts/data/missions/group_spec.gd" id="s_group"]
+[ext_resource type="Script" path="res://scripts/data/missions/objective_data.gd" id="s_obj"]
+[ext_resource type="Script" path="res://scripts/data/missions/dialogue_line.gd" id="s_line"]
+[ext_resource type="Script" path="res://scripts/data/missions/reward_data.gd" id="s_reward"]
+[ext_resource type="Resource" path="res://data/enemies/rogue_patrol_drone.tres" id="r1"]
+
+[sub_resource type="Resource" id="group_1"]
+script = ExtResource("s_group")
+enemy = ExtResource("r1")
+count = 6
+tag = "drones"
+spawn = "on_accept"
+aggro_range = 15000.0
+strength = 1.25
+
+[sub_resource type="Resource" id="site_2"]
+script = ExtResource("s_site")
+display_name = "Patrol Beacon"
+system = "haven"
+placement = "from_station"
+position = Vector2(22000, 9000)
+groups = Array[ExtResource("s_group")]([SubResource("group_1")])
+
+[sub_resource type="Resource" id="obj_3"]
+script = ExtResource("s_obj")
+type = 0
+text = "Undock and warp to the Patrol Beacon"
+tutorials = PackedStringArray("warp")
+
+[sub_resource type="Resource" id="obj_4"]
+script = ExtResource("s_obj")
+type = 1
+text = "Destroy the 6 rogue patrol drones"
+tag = "drones"
+tutorials = PackedStringArray("approach", "orbit", "lock", "weapon")
+
+[sub_resource type="Resource" id="obj_5"]
+script = ExtResource("s_obj")
+type = 6
+text = "Return to Haven Station and dock"
+tutorials = PackedStringArray("dock")
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("s_line")
+trigger = "briefing"
+speaker = "Lt. Tomas Reyne"
+text = "So you're the contract pilot who's been thinning out the Tithe around Haven. Good. I've got six patrol drones that stopped answering their handshake codes and started shooting at traffic. Nobody's hurt yet. I'd like to keep it that way. Go to the beacon, put them down, come back. If you can do that without losing the ship, I've got real work for you."
+
+[sub_resource type="Resource" id="line_call"]
+script = ExtResource("s_line")
+trigger = "call"
+speaker = "Lt. Tomas Reyne"
+text = "Pilot. Lieutenant Tomas Reyne, Concord Authority. Your kill reports keep crossing my desk. I could use someone like you. Come see me at Haven Station."
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("s_line")
+trigger = "arrival"
+speaker = "Lt. Tomas Reyne"
+text = "Those are ours, by the way. Or were. Don't feel bad about it."
+
+[sub_resource type="Resource" id="line_8"]
+script = ExtResource("s_line")
+trigger = "completion"
+speaker = "Lt. Tomas Reyne"
+text = "Clean. Bounty's already in your account. Some advice for free: the ship you're flying is a lifeboat with guns. Spend that money before it spends you."
+
+[sub_resource type="Resource" id="reward_9"]
+script = ExtResource("s_reward")
+credits = 65000.0
+items = {"res://data/modules/light_autocannon.tres": 1, "res://data/charges/projectile_ammo_s.tres": 400}
+standing = {"concord_authority": 0.5, "red_tithe": -0.1}
+
+[resource]
+script = ExtResource("s_mission")
+id = "patrol_duty"
+title = "Patrol Duty"
+site = SubResource("site_2")
+objectives = Array[ExtResource("s_obj")]([SubResource("obj_3"), SubResource("obj_4"), SubResource("obj_5")])
+dialogue = Array[ExtResource("s_line")]([SubResource("line_call"), SubResource("line_6"), SubResource("line_7"), SubResource("line_8")])
+rewards = SubResource("reward_9")
+start = "call"
+unlock_kills = 10

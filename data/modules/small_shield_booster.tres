@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ShieldBoosterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/shield_booster_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Small Shield Booster"
+slot = 1
+cap_use = 25.0
+cycle_time = 3.0
+amount = 30.0
+short_label = "Shield Boost"
+power = 6.0
+cpu = 25.0
+value = 10000.0

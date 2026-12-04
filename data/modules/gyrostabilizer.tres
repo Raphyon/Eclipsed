@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PassiveData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/passive_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Gyrostabilizer"
+short_label = "Gyrostab"
+slot = 2
+power = 1.0
+cpu = 20.0
+damage_multiplier = 1.12
+value = 14000.0
