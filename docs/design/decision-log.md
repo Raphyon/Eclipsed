@@ -2,6 +2,13 @@
 
 Dated decisions that change other docs. Newest first. When a decision here conflicts with an older doc, this log wins until the doc is updated.
 
+## 2026-12-05 — Build 14.1.1: economy retune (user)
+Version **14.1.1** = 14.1 plus the two economy commits below. 14.2 stays the world layer; no renumbering. **Rule from now on:** any change to balance numbers bumps the version (third number for changes between builds).
+- **Raider Hideout bounties:** danger-0 raiders pay **7,500 cr** each (`site_bounty_scale[0]` 0.44 → 2.5); a Hideout clear pays ~35k, so one site buys at least one new gun at the start (Light Autocannon 12k).
+- **Site pay ladder:** `site_bounty_scale` {0: 2.5, 2: 1.8, 3: 1.0, 4: 1.28}. Per raider kill: Haven 7,500, Ember 8,640, Thornwall 7,200 (+ Tithe Heavy 36,000); Deadreach unchanged. Reyne job kills follow the same scale. Income rises with danger again.
+- **Ship prices (×~2.05), modules unchanged:** Patrol Frigate 400k (was 200k), Striker 925k (450k), Warden 2.45M (1.2M). Insurance and resale follow hull value.
+- **Re-measured hours to a fitted Warden (from the arc's end):** lazy **2.80 h**, optimal **1.30 h**. **This replaces 13.1's 2.8 h as the ambient slice's ±15% baseline** (lazy 2.80 h; optimal 1.30 h for reference).
+
 ## 2026-12-05 — Site pay ladder and hull prices (user)
 - **Call:** raise Ember and Thornwall site pay above Haven's new rate, and raise ship prices to match; module prices unchanged. Closes the open consequences of "Raider Hideout bounties raised".
 - **Site pay:** `site_bounty_scale` {0: 2.5, 2: **1.8** (was 0.29), 3: **1.0** (was 0.4), 4: 1.28 (unchanged)}. Raider bounty per kill: Haven 7,500, Ember 8,640, Thornwall 7,200 (+ Tithe Heavy 36,000). Reyne job kills follow the same scale.

@@ -84,7 +84,7 @@ Saves happen only at stations. **Docking advances the world by a fixed number of
 - Actor definitions (faction, ships, job, route, home) as resources in `data/ambient/`.
 
 ## Interference with existing balance (must measure)
-- **Extra income:** ambient raider bounties and wrecks are new money. Rule: net income per hour still rises with danger, and lazy-bot hours-to-Warden stays within ±15% of **13.1's 2.8 h** (call 1). If not, cut `ambient_bounty_scale` (start 0.5) before touching anything else.
+- **Extra income:** ambient raider bounties and wrecks are new money. Rule: net income per hour still rises with danger, and lazy-bot hours-to-Warden stays within ±15% of **14.1.1's 2.80 h** (optimal 1.30 h; replaced 13.1's 2.8 h, decision log 2026-12-05 "Build 14.1.1"). If not, cut `ambient_bounty_scale` (start 0.5) before touching anything else.
 - **Faster Tithe standing loss** → pursuit sooner. Re-check kills-to-−2.
 - **Raid alert vs slowest hull:** see the ambient raider targeting and alert rule.
 - **Accidental Concord incidents:** re-run `tests/civilian_scenario.tscn` with ambient traffic (haulers and patrols) in the fight during M2 and a generated site. Target: 0 incidents for lazy and optimal bots, and wingmen and drones never start a fight with an ambient ship.
