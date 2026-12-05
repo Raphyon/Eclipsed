@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "Warden"
-value = 1200000.0
+value = 2450000.0
 cargo_capacity = 120.0
 max_speed = 240.0
 align_time = 5.5

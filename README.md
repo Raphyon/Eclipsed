@@ -174,8 +174,8 @@ down on tight orbits. All ranges are surface-to-surface, in meters (1 unit = 1 m
   100). Prices drift ±3% every 2 minutes, never more than ±10% from base (shown next to each
   price). Selling pays 75%. Civilian modules and the free corvette can't be sold. Sell any ship
   except the one you're in; its fit, drones and cargo go to the hangar.
-- **Hulls**: Patrol Frigate 200k (3/3/2), **Striker** 450k (fast attack, 3/2/2, no drones),
-  **Warden** 1.2M (destroyer, 4/3/3, 10 drones / 3 out). Bought hulls arrive empty.
+- **Hulls**: Patrol Frigate 400k (3/3/2), **Striker** 925k (fast attack, 3/2/2, no drones),
+  **Warden** 2.45M (destroyer, 4/3/3, 10 drones / 3 out). Bought hulls arrive empty.
 - New modules: Light Afterburner (+75%), Small Armor Repairer.
 - **Bounties**: 4,000 cr per Raider at danger 1 (×1.6 / ×2.4 / ×3.5 at danger 2/3/4), paid
   only for kills by you, your drones or wingmen.

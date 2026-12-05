@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 display_name = "Patrol Frigate"
-value = 200000.0
+value = 400000.0
 cargo_capacity = 75.0
 max_speed = 400.0
 align_time = 3.6

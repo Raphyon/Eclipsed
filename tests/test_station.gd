@@ -45,7 +45,7 @@ func _init() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE))
 
 	# Insurance: hull only, half value; free hull pays nothing.
-	check("frigate loss pays 100,000", PlayerProfile.insurance_payout(frigate) == 100000.0)
+	check("frigate loss pays 200,000", PlayerProfile.insurance_payout(frigate) == 200000.0)
 	check("corvette loss pays 0", PlayerProfile.insurance_payout(corvette) == 0.0)
 
 	# Free corvette.

@@ -36,7 +36,7 @@ func _init() -> void:
 	p.active = p.ships.size() - 1
 	var w := p.wallet
 	var ac_before := p.hangar.count(load(AC))
-	check("sell the frigate: 75% of hull + fit to hangar", p.sell_ship(0) == "" and p.wallet == w + 150000.0 and p.hangar.count(load(AC)) == ac_before + 1)
+	check("sell the frigate: 75% of hull + fit to hangar", p.sell_ship(0) == "" and p.wallet == w + 300000.0 and p.hangar.count(load(AC)) == ac_before + 1)
 	check("active index follows the removal", p.ships[p.active].hull == STRIKER)
 
 	# Drift stays inside +-10%.

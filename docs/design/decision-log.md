@@ -2,10 +2,17 @@
 
 Dated decisions that change other docs. Newest first. When a decision here conflicts with an older doc, this log wins until the doc is updated.
 
+## 2026-12-05 — Site pay ladder and hull prices (user)
+- **Call:** raise Ember and Thornwall site pay above Haven's new rate, and raise ship prices to match; module prices unchanged. Closes the open consequences of "Raider Hideout bounties raised".
+- **Site pay:** `site_bounty_scale` {0: 2.5, 2: **1.8** (was 0.29), 3: **1.0** (was 0.4), 4: 1.28 (unchanged)}. Raider bounty per kill: Haven 7,500, Ember 8,640, Thornwall 7,200 (+ Tithe Heavy 36,000). Reyne job kills follow the same scale.
+- **Hull prices (×~2.05):** Patrol Frigate 200k → **400k**, Striker 450k → **925k**, Warden 1.2M → **2.45M**. Insurance and resale follow hull value (Frigate loss now pays 200k).
+- **Measured, lazy cr/h (sites), Haven → Ember → Thornwall:** Patrol Frigate 597k → 751k → 287k net (67% win, losses); Striker 699k → 902k → loses; Warden 689k → 891k → 1,245k. Jobs: Frigate Ember 857k, Striker Thornwall 1,038k. Income rises with danger again for every hull that can win the level.
+- **Hours to a fitted Warden (from the arc's end):** lazy **2.80 h** (13.1: 2.82 h; inside ±15%), now Frigate direct rather than via Striker. Optimal **1.30 h** (13.1: 0.69 h): Deadreach pay was left alone, so the optimal bot's best income didn't grow with prices. Open: accept, or raise Deadreach pay to bring optimal back toward ~0.7–0.9 h.
+
 ## 2026-12-04 — Raider Hideout bounties raised (user)
 - **Call:** Raider Hideout (danger 0) raiders pay **7,500 cr each**, so one site buys at least one new gun at the start (Light Autocannon 12k). `site_bounty_scale[0]` 0.44 → **2.5** (raider 3,000 × 1.0 × 2.5). Danger-0 Reyne job kills use the same scale.
 - **Measured (sim, 12 seeds):** a Hideout clear pays about 35k (was ~10.5k). Lazy cr/h at danger 0: Corvette + M1 cannon 122k → 409k; Patrol Frigate 178k → 597k (Ember sites 200k). Danger-0 jobs 157k → 549k.
-- **Consequences, open:** income no longer rises with danger: Haven now out-earns Ember (and Thornwall for the Frigate). Lazy hours to a fitted Warden drop 2.82 h → **1.93 h** (−32%, outside the ±15% guard); optimal unchanged at 0.69 h. Needs a follow-up call (raise danger 2–3 pay, raise prices, or accept).
+- **Consequences (resolved 2026-12-05, see "Site pay ladder and hull prices"):** income no longer rises with danger: Haven now out-earns Ember (and Thornwall for the Frigate). Lazy hours to a fitted Warden drop 2.82 h → **1.93 h** (−32%, outside the ±15% guard); optimal unchanged at 0.69 h. Needs a follow-up call (raise danger 2–3 pay, raise prices, or accept).
 
 ## 2026-12-04 — Build 14.1: traffic you can see
 - **Built:** civilian haulers on routes with gate jumps (danger 0–3, Thornwall rare), Concord patrols cycling gates (Haven, Ember), "Traffic" overview tab, current system = real ships capped at 8. No combat between ambient ships, no world tick yet. Details: `design/ambient-layer-proposal.md`, "Built so far".
